@@ -95,7 +95,7 @@ install these source changes.
 - A Giggy account and API key from https://giggy.ai.
 - A public or owned Giggy voice UUID, obtained from `GET /v1/voices` or `GET /v1/my-voices`.
 - Streaming credits. The compatibility speech endpoint uses paid Streaming admission;
-  it is not the free Batch endpoint. See https://giggy.ai/pricing.
+  it does not use the lower-cost Batch mode. See https://giggy.ai/pricing.
 
 ## Pipeline usage
 
