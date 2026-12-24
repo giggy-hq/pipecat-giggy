@@ -1,6 +1,6 @@
 # Giggy speech for Pipecat
 
-[Developer tool guide](https://giggy.ai/docs/speech-api#api-developer-tools) · [Python SDK](https://github.com/giggy-ai/giggy-python) · [JavaScript/TypeScript SDK](https://github.com/giggy-ai/giggy-js) · [Runnable examples](https://github.com/giggy-ai/giggy-examples) · [Pricing](https://giggy.ai/pricing)
+[Developer tool guide](https://giggy.ai/docs/speech-api#api-developer-tools) · [Python SDK](https://github.com/giggy-hq/giggy-python) · [JavaScript/TypeScript SDK](https://github.com/giggy-hq/giggy-js) · [Runnable examples](https://github.com/giggy-hq/giggy-examples) · [Pricing](https://giggy.ai/pricing)
 
 Giggy-maintained text-to-speech and live speech-to-text integration for Pipecat voice agents. Version `0.3.1` fixes readiness transitions and expired preparation hints during buffered input, and uses the current one-socket WebSocket STT transport; `0.2.0` retains its earlier transport. Start with [TTS pipeline usage](#pipeline-usage), [live STT](#speech-to-text), or the [live-protocol recording replay](#replay-a-recording-through-the-live-input-protocol). STT sessions accept PCM16 mono 16 kHz audio for 0.5–30 seconds per utterance. Live Pipecat use includes a provider endpoint detector and requires upstream VAD for Pipecat turn timing; explicit-boundary recordings use `GiggyExternalSTTService`.
 
@@ -34,7 +34,7 @@ account just to run the foundational WAV example.
 real speech synthesis, a simulated user interruption, and resumed speech. The
 displayed text is synthesis text, not microphone transcription.
 
-Need help getting your first audio? [Open a setup question](https://github.com/giggy-ai/pipecat-giggy/issues)
+Need help getting your first audio? [Open a setup question](https://github.com/giggy-hq/pipecat-giggy/issues)
 with your Pipecat version, transport, and sanitized error details. Never include
 your API key. We'd love to hear what you're building and help with integration.
 
