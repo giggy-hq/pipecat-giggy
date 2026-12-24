@@ -19,10 +19,10 @@ test = ["pytest>=8,<10", "pytest-subtests>=0.14,<1"]
 
 [project.urls]
 Homepage = "https://giggy.ai"
-Repository = "https://github.com/giggy-ai/pipecat-giggy"
-Issues = "https://github.com/giggy-ai/pipecat-giggy/issues"
+Repository = "https://github.com/giggy-hq/pipecat-giggy"
+Issues = "https://github.com/giggy-hq/pipecat-giggy/issues"
 Documentation = "https://giggy.ai/docs/speech-api"
-Changelog = "https://github.com/giggy-ai/pipecat-giggy/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/giggy-hq/pipecat-giggy/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
