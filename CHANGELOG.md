@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.5 — 2026-12-25
+
+- Correct the README: Batch uses credits, and install commands name the current version.
+- Point repository links to the giggy-hq organization.
+- No code changes.
+
 ## 0.3.3 — 2026-11-01
 
 - Check caller-session default credentials at every connection heartbeat, including headers added after service construction. Keep those sessions out of anonymous connection checks without mutating or closing them.

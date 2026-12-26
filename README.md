@@ -4,7 +4,7 @@
 
 [Developer tool guide](https://giggy.ai/docs/speech-api#api-developer-tools) · [Python SDK](https://github.com/giggy-hq/giggy-python) · [JavaScript/TypeScript SDK](https://github.com/giggy-hq/giggy-js) · [Runnable examples](https://github.com/giggy-hq/giggy-examples) · [Pricing](https://giggy.ai/pricing)
 
-Giggy-maintained text-to-speech and live speech-to-text integration for Pipecat voice agents. Version `0.3.3` uses the current one-socket WebSocket STT transport and includes the readiness and expired-preparation fixes from `0.3.1`; `0.2.0` retains its earlier transport. Start with [TTS pipeline usage](#pipeline-usage), [live STT](#speech-to-text), or the [live-protocol recording replay](#replay-a-recording-through-the-live-input-protocol). STT sessions accept PCM16 mono 16 kHz audio for 0.5–30 seconds per utterance. Live Pipecat use includes a provider endpoint detector and requires upstream VAD for Pipecat turn timing; explicit-boundary recordings use `GiggyExternalSTTService`.
+Giggy-maintained text-to-speech and live speech-to-text integration for Pipecat voice agents. Version `0.3.5` uses the current one-socket WebSocket STT transport and includes the readiness and expired-preparation fixes from `0.3.1`; `0.2.0` retains its earlier transport. Start with [TTS pipeline usage](#pipeline-usage), [live STT](#speech-to-text), or the [live-protocol recording replay](#replay-a-recording-through-the-live-input-protocol). STT sessions accept PCM16 mono 16 kHz audio for 0.5–30 seconds per utterance. Live Pipecat use includes a provider endpoint detector and requires upstream VAD for Pipecat turn timing; explicit-boundary recordings use `GiggyExternalSTTService`.
 
 Version `0.2.0` adds live speech-to-text alongside the existing text-to-speech
 integration. Both use Giggy's paid Streaming API and Pipecat 1.12.0.
@@ -50,7 +50,7 @@ uv add pipecat-giggy
 
 Or use `python -m pip install pipecat-giggy`.
 
-The published `0.3.3` package includes the V25 behavior described below. To work
+The published `0.3.5` package includes the V25 behavior described below. To work
 on the adapter source and run its tests, install this checkout in an activated
 virtual environment:
 
@@ -60,7 +60,7 @@ python -m pip install -e ".[test]"
 
 Published `0.2.0` behavior is documented in its
 [tagged README](https://github.com/giggy-ai/pipecat-giggy/blob/v0.2.0/README.md).
-The live and recording examples below target version `0.3.3`. Use the editable
+The live and recording examples below target version `0.3.5`. Use the editable
 installation above when developing or testing the checkout itself.
 
 Requires Python 3.11 or later. This checkout is tested with Python 3.11.9 and Pipecat 1.12.0;
@@ -89,7 +89,7 @@ on development experiment flags. Language defaults to automatic detection; set
 Local compatibility verification covers canonical STT regressions, the actual
 V25 WebSocket protocol fixtures, and TTS progressive PCM, error handling, runtime
 voice/speed updates and response cancellation. This does not qualify microphone
-hardware or every newer Pipecat release. Install version 0.3.3 for these features; installing version 0.2.0 does not
+hardware or every newer Pipecat release. Install version 0.3.5 for these features; installing version 0.2.0 does not
 install these source changes.
 
 ## Prerequisites
@@ -202,19 +202,19 @@ still supplies upstream VAD and keeps its measurement timing unchanged. For fini
 Cancellation still aborts. `GiggyExternalSTTService` supports caller-owned endpoints
 and clean audio-source EOF without the live provider detector.
 It sends audio while the user speaks, emits cumulative provisional text through
-`InterimTranscriptionFrame`. The published 0.3.3 adapter emits one finalized
+`InterimTranscriptionFrame`. The published 0.3.5 adapter emits one finalized
 `TranscriptionFrame` when the ownership-fenced stream marks its snapshot complete.
 It then drains completion and verifies the saved transcript matches that final;
 storage or verification failures remain visible even after text delivery.
 The older 0.2.0 package waits for completed-operation verification and canonical
-transcript retrieval; version 0.3.3 includes the earlier final-publication behavior.
+transcript retrieval; version 0.3.5 includes the earlier final-publication behavior.
 Display each interim snapshot by replacement; do not append revisions or treat
 them as committed user text. No STT voice UUID is required.
 
-Install `pipecat-giggy==0.3.3` for the V25 integration described here. Version 0.1.0 contains TTS only; 0.2.0 retains its earlier STT transport.
+Install `pipecat-giggy==0.3.5` for the V25 integration described here. Version 0.1.0 contains TTS only; 0.2.0 retains its earlier STT transport.
 
 ```sh
-python -m pip install "pipecat-giggy==0.3.3"
+python -m pip install "pipecat-giggy==0.3.5"
 ```
 
 [Watch the two-voice STT conversation demo](https://github.com/giggy-ai/pipecat-giggy/releases/download/v0.2.0/giggy-pipecat-stt-live-chat.mp4).
@@ -256,7 +256,7 @@ source adapter relays the existing canonical `decode_end_sample` in a `prepare`
 control, so decoding can overlap endpoint confirmation. Resumed speech clears
 that hint with `null`. All real PCM is still sent, and only `stop` ends input.
 This release requires the production Giggy WebSocket preparation
-handler; published pipecat-giggy 0.3.3 includes the client-side preparation controls. There is no transport
+handler; published pipecat-giggy 0.3.5 includes the client-side preparation controls. There is no transport
 fallback or automatic input replay.
 Microphone hardware and echo cancellation remain application-owned concerns.
 
@@ -408,7 +408,7 @@ already flushes the current capture; `CancelFrame` continues to abort it.
 
 The return value uses the existing fenced fast-final path. Durable verification
 continues in the background; drain the normal service lifecycle for durable
-completion and handle later verification errors. Version 0.3.3 provides this behavior; older releases retain their earlier transport.
+completion and handle later verification errors. Version 0.3.5 provides this behavior; older releases retain their earlier transport.
 
 
 ## Develop and verify this checkout
